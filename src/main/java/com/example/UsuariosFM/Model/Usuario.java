@@ -17,9 +17,14 @@ public class Usuario {
     private String fechaNacimientoUsuario;
     private String direccionUsuario;
     private String comunaUsuario;
-    private String rolUsuario;
+    @ManyToOne
+    @JoinColumn(name = "idRol", nullable = false)
+    private Rol rol;
 
-    public Usuario(Long idUsuario, String run, String nombreUsuario, String apellidoUsuario, String correoUsuario, String passwordUsuario, String fechaNacimientoUsuario, String direccionUsuario, String comunaUsuario, String rolUsuario) {
+    public Usuario() {
+    }
+
+    public Usuario(Long idUsuario, String run, String nombreUsuario, String apellidoUsuario, String correoUsuario, String passwordUsuario, String fechaNacimientoUsuario, String direccionUsuario, String comunaUsuario, Rol rol) {
         this.idUsuario = idUsuario;
         this.run = run;
         this.nombreUsuario = nombreUsuario;
@@ -29,7 +34,7 @@ public class Usuario {
         this.fechaNacimientoUsuario = fechaNacimientoUsuario;
         this.direccionUsuario = direccionUsuario;
         this.comunaUsuario = comunaUsuario;
-        this.rolUsuario = rolUsuario;
+        this.rol = rol;
     }
 
     public Long getIdUsuario() {
@@ -60,7 +65,9 @@ public class Usuario {
         return apellidoUsuario;
     }
 
-    public void setApellidoUsuario(String apellidoUsuario) {this.apellidoUsuario = apellidoUsuario;}
+    public void setApellidoUsuario(String apellidoUsuario) {
+        this.apellidoUsuario = apellidoUsuario;
+    }
 
     public String getCorreoUsuario() {
         return correoUsuario;
@@ -68,6 +75,14 @@ public class Usuario {
 
     public void setCorreoUsuario(String correoUsuario) {
         this.correoUsuario = correoUsuario;
+    }
+
+    public String getPasswordUsuario() {
+        return passwordUsuario;
+    }
+
+    public void setPasswordUsuario(String passwordUsuario) {
+        this.passwordUsuario = passwordUsuario;
     }
 
     public String getFechaNacimientoUsuario() {
@@ -86,14 +101,6 @@ public class Usuario {
         this.direccionUsuario = direccionUsuario;
     }
 
-    public String getPasswordUsuario() {
-        return passwordUsuario;
-    }
-
-    public void setPasswordUsuario(String passwordUsuario) {
-        this.passwordUsuario = passwordUsuario;
-    }
-
     public String getComunaUsuario() {
         return comunaUsuario;
     }
@@ -102,11 +109,13 @@ public class Usuario {
         this.comunaUsuario = comunaUsuario;
     }
 
-    public String getRolUsuario() {
-        return rolUsuario;
+    public Rol getRol() {
+        return rol;
     }
 
-    public void setRolUsuario(String rolUsuario) {
-        this.rolUsuario = rolUsuario;
+    public void setRol(Rol rol) {
+        this.rol = rol;
     }
 }
+
+
